@@ -3,17 +3,11 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdlib.h>
-#include <stdio.h>
 
-
+//strtok_r
 #define MAX_CMD_LEN 256
-#define EXIT_CMD "exit"
-#define EXIT_CMD_LEN 5
 
-
-
-
-void write_string(int fd, const char *str){
+static void write_str(int fd, const char *str){
     if(str != NULL){
         size_t len = strnlen(str,1024);
         write(fd,str,len);
@@ -21,17 +15,17 @@ void write_string(int fd, const char *str){
 
 }
 
-int main(void){
-    char buf[MAX_CMD_LEN] = {0};
 
-    write_string(STDOUT_FILENO, "Welcome to Shell ENSEA\n"
-                            "To exit, write exit\n");
+int main (void){
+    char buf[MAX_CMD_LEN];
+
+    write_str(STDOUT_FILENO,"Bem vindo ao Shell ENSEA \n"
+                            "Para sair, escreva exit. \n");
 
 
-    while (1)
-    {
-        write_string(STDOUT_FILENO, "enseash % ");
-            ssize_t n = read(STDIN_FILENO, buf, MAX_CMD_LEN -1);
+    while(1){
+        write_str(STDOUT_FILENO, "enseash % ");
+        ssize_t n = read(STDIN_FILENO, buf, MAX_CMD_LEN -1);
         
         if(n<0){
             continue;
@@ -39,7 +33,7 @@ int main(void){
 
         if( n == 0){
             /* Ctrl + D (EOF)*/
-            write_string(STDOUT_FILENO, "Tchau Tchau...\n");
+            write_str(STDOUT_FILENO, "Tchau Tchau...\n");
             break;
         }
         
@@ -54,14 +48,29 @@ int main(void){
 
 
 
-        if(strncmp(buf,EXIT_CMD,EXIT_CMD_LEN) == 0){
-            write_string(STDOUT_FILENO, "Tchau Tchau...\n");
+        if(strncmp(buf,"exit",5) == 0){
+            write_str(STDOUT_FILENO, "Tchau Tchau...\n");
             break;
         }
-    }
+
+
+        pid_t pid = fork();
         
+        if(pid < 0){
+            write_str(STDERR_FILENO, "fork failed\n");
+            continue;
+        }
 
+        if(pid == 0) {
+            char *const argv[] = {buf, NULL};
+            execvp(buf,argv);
+            write_str(STDERR_FILENO, "exec failed\n");
+            _exit(EXIT_FAILURE);
+        }else{
+            int status =0;
+            waitpid(pid, &status, 0);
+        }
+    }
 
-
-    return 0;
+    return EXIT_SUCCESS;
 }
