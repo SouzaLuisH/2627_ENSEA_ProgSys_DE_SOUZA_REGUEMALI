@@ -1,8 +1,5 @@
 # TP de Synthèse : Ensea in the Shell
 
-**Binôme :** _Prénom NOM_ et _Prénom NOM_
-**Encadrant :** _Nom de l'encadrant_
-2ᵉ année, Majeure Informatique, ENSEA
 
 ## Objectif
 
@@ -16,45 +13,7 @@ Contraintes respectées dans tout le code :
 - pas de nombres « magiques » : toutes les tailles et valeurs sont des constantes nommées ;
 - code, noms de variables et commentaires en anglais.
 
-## Structure du dépôt
 
-```
-.
-├── README.md        # ce rapport
-├── Makefile         # compilation
-├── .gitignore
-├── images/          # captures d'écran du code utilisées dans ce rapport
-└── src/
-    └── enseash.c    # code source complet du shell
-```
-
-## Compilation et lancement
-
-```bash
-make
-./enseash
-```
-
-Le `Makefile` compile avec `-Wall -Wextra -Werror` : le code compile sans aucun avertissement.
-
-## Organisation du code
-
-Le programme est découpé en petites fonctions, chacune liée à une question du sujet :
-
-| Fonction | Rôle | Question |
-|---|---|---|
-| `display_welcome` | Affiche le message d'accueil | Q1 |
-| `display_prompt` | Construit le prompt avec le statut et le temps | Q1, Q4, Q5, Q9 |
-| `read_command` | Lit une ligne au clavier, détecte `<Ctrl>+D` | Q2, Q3 |
-| `decode_wait_status` | Traduit le statut renvoyé par `wait4` | Q4 |
-| `elapsed_ms` | Calcule une durée en millisecondes | Q5 |
-| `parse_command_line` | Découpe la ligne en arguments, redirections, pipes, `&` | Q6 à Q9 |
-| `apply_redirections` | Remplace stdin/stdout par des fichiers | Q7 |
-| `launch_pipeline` | Crée les pipes et lance un processus par commande | Q2, Q8 |
-| `add_background_job`, `check_background_jobs` | Gestion des tâches en arrière plan | Q9 |
-| `execute_command_line` | Enchaîne parsing, lancement et attente | Q2 à Q9 |
-
----
 
 ## Question 1 : Message d'accueil et prompt
 
