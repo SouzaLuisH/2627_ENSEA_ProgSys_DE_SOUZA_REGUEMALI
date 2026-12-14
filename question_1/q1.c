@@ -16,6 +16,7 @@
 int main (void){
     char buf[MAX_CMD_LEN];
     struct timespec start_time_cmd, end_time_cmd;
+    /* no status to display before the first command */
     int has_status =0;
     int last_status =0;
 
