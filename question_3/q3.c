@@ -84,6 +84,7 @@ int main (void){
         if(pid == 0) {
             
             execvp(argv[0],argv);
+            /* execvp only returns on failure */
             write_str(STDERR_FILENO, "exec failed\n");
             _exit(EXIT_FAILURE);
         }else{
