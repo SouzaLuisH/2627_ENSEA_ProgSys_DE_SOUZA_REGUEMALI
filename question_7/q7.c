@@ -29,8 +29,8 @@ int main (void){
     int argc =0;
     char *save_pointer;
 
-    write_str(STDOUT_FILENO,"Bem vindo ao Shell ENSEA \n"
-                            "Para sair, escreva exit. \n");
+    write_str(STDOUT_FILENO,"Bienvenue dans le shell ENSEA \n"
+                            "Pour sortir, ecrivez exit. \n");
 
 
     while(1){
