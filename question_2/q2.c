@@ -30,6 +30,7 @@ int main (void){
 
 
     while(1){
+        /* Redirections only apply to one command: reset them each loop */
         print_status(has_status, last_status, get_elapsed_time_ms(start_time_cmd,end_time_cmd));
 
         ssize_t n = read(STDIN_FILENO, buf, MAX_CMD_LEN -1);
@@ -38,9 +39,10 @@ int main (void){
             continue;
         }
 
-        
+        /* read() does not add '\0': terminate the string ourselves */
         buf[n] = '\0'; // turn it into a valid string so strchr can be used
-
+        
+        /* Remove the '\n' added by the Enter key */
         char *newline = strchr(buf, '\n'); //look for the '\n' from Enter to replace it
         if(newline != NULL){
             *newline = '\0';
