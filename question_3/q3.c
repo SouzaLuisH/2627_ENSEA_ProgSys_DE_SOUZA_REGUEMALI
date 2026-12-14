@@ -82,8 +82,7 @@ int main (void){
         }
 
         if(pid == 0) {
-            /* Redirections are done in the child only,
-               so the shell keeps its own stdin/stdout */
+           
             execvp(argv[0],argv);
             /* execvp only returns on failure */
             write_str(STDERR_FILENO, "exec failed\n");
