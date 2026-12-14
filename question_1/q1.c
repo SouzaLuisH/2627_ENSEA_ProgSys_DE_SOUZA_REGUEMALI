@@ -20,8 +20,8 @@ int main (void){
     int last_status =0;
 
 
-    write_str(STDOUT_FILENO,"Bem vindo ao Shell ENSEA \n"
-                            "Para sair, escreva exit. \n");
+    write_str(STDOUT_FILENO,"Bienvenue dans le shell ENSEA \n"
+                            "Pour sortir, ecrivez exit. \n");
 
 
         print_status(has_status, last_status, get_elapsed_time_ms(start_time_cmd,end_time_cmd));
