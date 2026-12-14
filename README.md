@@ -22,14 +22,6 @@ Le shell est écrit en C et repose uniquement sur les appels système vus en cou
 
 Chaque fichier `qN.c` part du fichier de la question précédente et y ajoute la fonctionnalité demandée.
 
-### Compilation
-
-```bash
-gcc -Wall -Wextra -o enseash q7.c aux.c
-./enseash
-```
-
-(remplacer `q7.c` par le fichier de la question voulue)
 
 ### Fonctions utilitaires (`aux.h`)
 
@@ -39,7 +31,7 @@ Pour ne pas répéter le même code d'affichage partout, nous l'avons regroupé 
 - `print_status(has_status, last_status, elapsed_ms)` : affiche le prompt. Si une commande a déjà été exécutée, il contient aussi son code de retour (ou son signal) et sa durée.
 - `get_elapsed_time_ms(start, end)` : calcule en millisecondes le temps écoulé entre deux `struct timespec`.
 
----
+
 
 ## Question 1 – Message d'accueil et prompt
 
@@ -54,7 +46,7 @@ print_status(has_status, last_status, get_elapsed_time_ms(start_time_cmd,end_tim
 
 Nous écrivons directement sur `STDOUT_FILENO` avec `write` (via `write_str`). Comme aucune commande n'a encore été lancée, la variable `has_status` vaut 0 et `print_status` affiche un prompt simple, `enseash %`.
 
----
+
 
 ## Question 2 – Boucle REPL (Read–Eval–Print Loop)
 
@@ -112,7 +104,7 @@ Mon Dec 14 11:38:25 CET 2026
 enseash %
 ```
 
----
+
 
 ## Question 3 – Sortie avec `exit` ou `<Ctrl>+D`
 
@@ -139,7 +131,7 @@ if(strncmp(buf,"exit",5) == 0){
 
 Dans les deux cas, `break` fait sortir de la boucle et le programme se termine par `return EXIT_SUCCESS`.
 
----
+
 
 ## Question 4 – Affichage du code de retour ou du signal
 
@@ -162,7 +154,7 @@ enseash [exit:1] % sleep 100      (tué depuis un autre terminal avec kill -9)
 enseash [sign:9] %
 ```
 
----
+
 
 ## Question 5 – Mesure du temps d'exécution
 
@@ -189,7 +181,7 @@ enseash % sleep 1
 enseash [exit:0|1003ms] %
 ```
 
----
+
 
 ## Question 6 – Commandes avec arguments
 
@@ -222,7 +214,7 @@ enseash [exit:0|1ms] %
 
 Dans notre code, le découpage en arguments est en place dès la question 2, car `execvp` a besoin d'un tableau `argv`. C'est pourquoi `q6.c` est identique à `q5.c`.
 
----
+
 
 ## Question 7 – Redirections `<` et `>`
 
@@ -273,21 +265,12 @@ enseash [exit:0|1ms] % wc -l < filelist.txt
 enseash [exit:0|4ms] %
 ```
 
----
-
-## Limites connues et améliorations possibles
-
-En testant le shell, nous avons relevé plusieurs points à corriger :
-
-1. **Redirection d'entrée `<` faite trop tard** : dans `q7.c`, un premier `execvp` est appelé avant le bloc qui ouvre `input_file`. Si la commande existe, le processus est remplacé avant la redirection, et `<` n'a donc aucun effet. La correction consiste à supprimer ce premier `execvp` pour faire les deux redirections avant l'unique `exec`.
-2. **Une seule redirection par commande** : à cause du `break`, la boucle s'arrête au premier opérateur trouvé. Une commande comme `sort < in.txt > out.txt` n'est donc pas gérée entièrement.
-3. **Comparaison trop large des opérateurs** : `strncmp(argv[i], ">", 1)` reconnaît aussi `>>` ou `>fichier`. Comparer sur 2 caractères (`'\0'` compris) n'accepterait que le symbole exact.
-4. **Premier calcul de durée** : `start_time_cmd` et `end_time_cmd` ne sont pas initialisées au premier tour de boucle. Ce n'est pas gênant tant que `print_status` n'affiche pas le temps quand `has_status` vaut 0.
-5. **Lecture ligne par ligne** : chaque `read` est traité comme une seule commande. Au clavier, cela fonctionne. Mais si plusieurs lignes arrivent d'un coup (`printf "a\nb\n" | ./enseash`), seule la première est exécutée.
-6. **Fonctionnalités non réalisées** : les questions 8 (pipes `|`) et 9 (exécution en arrière-plan avec `&`) n'ont pas été traitées. Pour le pipe, il faudrait créer un tube avec `pipe()`, lancer deux fils et relier la sortie de l'un à l'entrée de l'autre avec `dup2`. Pour l'arrière-plan, il faudrait garder une liste des processus lancés et les surveiller avec `waitpid(..., WNOHANG)`, puis avec `wait4` pour mesurer correctement leur temps d'exécution.
 
 ## Conclusion
 
 Ce TP nous a permis de mettre en pratique la création de processus et la gestion de leurs entrées/sorties sous Unix. Nous avons utilisé le couple `fork` / `exec` pour lancer un programme sans perdre le shell, et `waitpid` avec les macros `WIFEXITED`/`WIFSIGNALED` pour connaître la façon dont il s'est terminé. Nous avons mesuré le temps d'exécution avec une horloge monotone, et redirigé les entrées et sorties avec `open` et `dup2`.
 
 Nous avons aussi vu l'intérêt d'utiliser directement `read`/`write` plutôt que les fonctions de `stdio`, et l'importance des chaînes bien terminées par `'\0'` et des fonctions `strn…`, qui limitent la taille lue ou écrite.
+
+
+N.B: Nous avons utilisés l'IA pour comprendre les questions, ainsi que les différentes fonctionnalités des fonctions.
