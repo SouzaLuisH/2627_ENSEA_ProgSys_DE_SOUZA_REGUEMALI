@@ -44,8 +44,8 @@ int main (void){
             break;
         }
         
-        buf[n] = '\0'; // transformo em string valida para usar strchr
-        char *newline = strchr(buf, '\n'); //procuro \n do enter para trocar
+        buf[n] = '\0'; // turn it into a valid string so strchr can be used
+        char *newline = strchr(buf, '\n'); //look for the '\n' from Enter to replace it
         if(newline != NULL){
             *newline = '\0';
         }
