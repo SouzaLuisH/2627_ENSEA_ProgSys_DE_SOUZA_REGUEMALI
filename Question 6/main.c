@@ -22,9 +22,10 @@ int main (void){
 
     char *input_file =NULL;
     char *output_file =NULL;
-
-
+    
+    
     char *argv[MAX_TOKEN_LEN];
+
     int argc =0;
     char *save_pointer;
 
@@ -70,6 +71,8 @@ int main (void){
 
         //---------------------------------------------------------------------
 
+
+
         if(strncmp(buf,"exit",5) == 0){
             write_str(STDOUT_FILENO, "Tchau Tchau...\n");
             break;
@@ -89,9 +92,7 @@ int main (void){
                 argv[i] = NULL;
                 break;
             }
-
         }
-
 
         clock_gettime(CLOCK_MONOTONIC,&start_time_cmd);
         pid_t pid = fork();
@@ -108,14 +109,16 @@ int main (void){
                 dup2(fd, STDOUT_FILENO);
                 close(fd);
             }
-        
+
+            execvp(argv[0],argv);
+
             if(input_file){
                 int fd = open(input_file, O_RDONLY);
-                if(fd == -1) {write_str(STDERR_FILENO, "open failed\n");exit(EXIT_FAILURE);}
+                if(fd == -1) {write_str(STDERR_FILENO, "open failed\n"); exit(EXIT_FAILURE);}
                 dup2(fd, STDIN_FILENO);
                 close(fd);
             }
-
+            
             execvp(argv[0],argv);
             write_str(STDERR_FILENO, "exec failed\n");
             _exit(EXIT_FAILURE);
